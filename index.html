@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Cafeteria 3D</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f0eb;
+      color: #2e2a27;
+      text-align: center;
+    }
+
+    header {
+      background: #3e2723;
+      color: white;
+      padding: 20px;
+      font-size: 24px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+    }
+
+    section {
+      display: none;
+      margin: 40px auto;
+      width: 320px;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+      transform: perspective(600px) rotateX(3deg);
+    }
+
+    section.active {
+      display: block;
+    }
+
+    input, textarea {
+      margin: 10px 0;
+      padding: 10px;
+      width: 90%;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      background: #6d4c41;
+      color: white;
+      border: none;
+      padding: 12px;
+      margin-top: 10px;
+      width: 100%;
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.4);
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: #5d4037;
+    }
+
+    .cafe {
+      background: #f5f0eb;
+      margin: 10px 0;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    footer {
+      background: #3e2723;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>☕ Cafeteria Aroma 3D</header>
+
+  <!-- Tela 1: Login -->
+  <section id="login" class="active">
+    <h2>Login</h2>
+    <img src="https://i.pravatar.cc/100" alt="Avatar" style="border-radius:50%; margin:10px;">
+    <input type="text" placeholder="Usuário">
+    <input type="password" placeholder="Senha">
+    <button onclick="mostrarTela('cardapio')">Entrar</button>
+  </section>
+
+  <!-- Tela 2: Cardápio -->
+  <section id="cardapio">
+    <h2>Cardápio</h2>
+    <div class="cafe">
+      <h3>Café Amargo</h3>
+      <p>Forte e encorpado</p>
+      <button onclick="mostrarTela('pagamento')">Pedir</button>
+    </div>
+    <div class="cafe">
+      <h3>Café Suave</h3>
+      <p>Leve e aromático</p>
+      <button onclick="mostrarTela('pagamento')">Pedir</button>
+    </div>
+    <div class="cafe">
+      <h3>Cappuccino</h3>
+      <p>Com leite cremoso</p>
+      <button onclick="mostrarTela('pagamento')">Pedir</button>
+    </div>
+  </section>
+
+  <!-- Tela 3: Pagamento -->
+  <section id="pagamento">
+    <h2>Pagamento</h2>
+    <input type="text" placeholder="Número do Cartão">
+    <input type="text" placeholder="Validade">
+    <input type="text" placeholder="CVV">
+    <button onclick="mostrarTela('avaliacao')">Finalizar Compra</button>
+  </section>
+
+  <!-- Tela 4: Avaliação -->
+  <section id="avaliacao">
+    <h2>Avalie seu pedido</h2>
+    <textarea placeholder="Deixe seu comentário..."></textarea>
+    <button onclick="alert('Obrigado pela avaliação!')">Enviar Avaliação</button>
+  </section>
+
+  <footer>
+    Endereço: Rua das Flores, 123 - CEP: 87000-000 - Maringá/PR  
+    <br>Área de Funcionários (Acesso Restrito)
+  </footer>
+
+  <script>
+    function mostrarTela(id) {
+      document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+  </script>
+</body>
+</html>
